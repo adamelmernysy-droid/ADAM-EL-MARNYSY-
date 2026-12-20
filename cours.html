@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08111f">
+<title>Cours universitaires | ADAM GESTION</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08111f;color:#f5f8ff;font-family:Arial,sans-serif;padding:25px 6%}
+a{text-decoration:none;color:inherit}
+header{max-width:1000px;margin:auto}
+.back{color:#68b7ff;display:inline-block;margin:15px 0 35px}
+.logo{font-size:22px;color:#68b7ff;font-weight:900}
+h1{font-size:clamp(32px,7vw,48px);margin:30px 0 10px}
+p{color:#a2b0c4;line-height:1.8}
+.search{width:100%;margin:30px 0;padding:16px;background:#111f33;border:1px solid #263c58;border-radius:12px;color:white;font-size:16px;outline:none}
+.search:focus{border-color:#68b7ff}
+.grid{max-width:1000px;margin:30px auto;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:linear-gradient(145deg,#172b45,#101d30);border:1px solid #263c58;border-radius:17px;padding:25px;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:#68b7ff}
+.card span{color:#68b7ff;font-size:12px;letter-spacing:2px}
+.card h2{font-size:21px;margin:15px 0 8px}
+.card p{font-size:14px}
+.open{display:inline-block;margin-top:20px;color:#68b7ff;font-weight:bold}
+.empty{display:none;color:#a2b0c4;text-align:center;padding:30px;grid-column:1/-1}
+footer{text-align:center;padding:35px;color:#a2b0c4;font-size:13px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html" class="logo">ADAM GESTION.</a>
+<br>
+<a href="index.html" class="back">← Retour à l'accueil</a>
+<h1>Cours universitaires</h1>
+<p>Retrouvez les cours et les documents par matière.</p>
+
+<input id="search" class="search" type="search"
+placeholder="Rechercher une matière...">
+</header>
+
+<main class="grid" id="courses">
+
+<article class="card">
+<span>MODULE 01</span>
+<h2>Introduction à l'économie</h2>
+<p>Cours et documents du module.</p>
+<a class="open" href="documents/cours-economie.pdf">Ouvrir le cours →</a>
+</article>
+
+<article class="card">
+<span>MODULE 02</span>
+<h2>Comptabilité générale</h2>
+<p>Notions et documents comptables.</p>
+<a class="open" href="documents/cours-comptabilite.pdf">Ouvrir le cours →</a>
+</article>
+
+<article class="card">
+<span>MODULE 03</span>
+<h2>Management</h2>
+<p>Principes et notions du management.</p>
+<a class="open" href="documents/cours-management.pdf">Ouvrir le cours →</a>
+</article>
+
+<article class="card">
+<span>MODULE 04</span>
+<h2>Mathématiques</h2>
+<p>Supports et cours de mathématiques.</p>
+<a class="open" href="documents/cours-mathematiques.pdf">Ouvrir le cours →</a>
+</article>
+
+<article class="card">
+<span>MODULE 05</span>
+<h2>Méthodologie universitaire</h2>
+<p>Méthodes et techniques de travail.</p>
+<a class="open" href="documents/cours-methodologie.pdf">Ouvrir le cours →</a>
+</article>
+
+<div class="empty" id="empty">Aucun résultat trouvé.</div>
+</main>
+
+<footer>ADAM GESTION · FPN Nador · 2026</footer>
+
+<script>
+const search=document.getElementById('search');
+const cards=[...document.querySelectorAll('.card')];
+const empty=document.getElementById('empty');
+
+search.addEventListener('input',()=>{
+ const value=search.value.toLowerCase();
+ let count=0;
+ cards.forEach(card=>{
+   const match=card.innerText.toLowerCase().includes(value);
+   card.style.display=match?'block':'none';
+   if(match)count++;
+ });
+ empty.style.display=count?'none':'block';
+});
+</script>
+</body>
+</html>
