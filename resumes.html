@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08111f">
+<title>Résumés et fiches | ADAM GESTION</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08111f;color:#f5f8ff;font-family:Arial,sans-serif;padding:25px 6%}
+a{text-decoration:none;color:inherit}
+.logo{font-size:22px;color:#68b7ff;font-weight:900}
+.back{display:inline-block;color:#68b7ff;margin:35px 0}
+h1{font-size:clamp(32px,7vw,48px);margin-bottom:10px}
+p{color:#a2b0c4;line-height:1.8}
+.search{width:100%;margin:30px 0;padding:16px;background:#111f33;border:1px solid #263c58;border-radius:12px;color:white;font-size:16px;outline:none}
+.search:focus{border-color:#68b7ff}
+.grid{max-width:1000px;margin:30px auto;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:linear-gradient(145deg,#172b45,#101d30);border:1px solid #263c58;border-radius:17px;padding:25px;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:#68b7ff}
+.number{font-size:12px;color:#68b7ff;letter-spacing:2px}
+h2{font-size:21px;margin:15px 0 8px}
+.card p{font-size:14px}
+.open{display:inline-block;color:#68b7ff;font-weight:bold;margin-top:20px}
+.empty{display:none;text-align:center;padding:30px;grid-column:1/-1}
+footer{text-align:center;padding:35px;color:#a2b0c4;font-size:13px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html" class="logo">ADAM GESTION.</a>
+<br>
+<a href="index.html" class="back">← Retour à l'accueil</a>
+<h1>Résumés et fiches</h1>
+<p>Des ressources organisées pour faciliter les révisions.</p>
+<input id="search" class="search" type="search"
+placeholder="Rechercher un résumé...">
+</header>
+
+<main class="grid">
+
+<article class="card">
+<span class="number">FICHE 01</span>
+<h2>Introduction à l'économie</h2>
+<p>Résumé des notions et concepts essentiels.</p>
+<a class="open" href="documents/resume-economie.pdf">Consulter le PDF →</a>
+</article>
+
+<article class="card">
+<span class="number">FICHE 02</span>
+<h2>Comptabilité générale</h2>
+<p>Fiches de révision et notions importantes.</p>
+<a class="open" href="documents/resume-comptabilite.pdf">Consulter le PDF →</a>
+</article>
+
+<article class="card">
+<span class="number">FICHE 03</span>
+<h2>Management</h2>
+<p>Définitions, concepts et schémas.</p>
+<a class="open" href="documents/resume-management.pdf">Consulter le PDF →</a>
+</article>
+
+<article class="card">
+<span class="number">FICHE 04</span>
+<h2>Méthodologie universitaire</h2>
+<p>Résumés et cartes mentales.</p>
+<a class="open" href="documents/resume-methodologie.pdf">Consulter le PDF →</a>
+</article>
+
+<div class="empty" id="empty">Aucun résultat trouvé.</div>
+</main>
+
+<footer>ADAM GESTION · FPN Nador · 2026</footer>
+
+<script>
+const search=document.getElementById('search');
+const cards=[...document.querySelectorAll('.card')];
+const empty=document.getElementById('empty');
+
+search.addEventListener('input',()=>{
+ const value=search.value.toLowerCase();
+ let count=0;
+ cards.forEach(card=>{
+   const match=card.innerText.toLowerCase().includes(value);
+   card.style.display=match?'block':'none';
+   if(match)count++;
+ });
+ empty.style.display=count?'none':'block';
+});
+</script>
+</body>
+</html>
